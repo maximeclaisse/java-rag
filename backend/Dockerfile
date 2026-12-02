@@ -2,7 +2,7 @@
 
 # ---- Build: compile and produce the executable jar -------------------------
 # Tests run in CI (`./gradlew build`), not in the image build, to keep it fast.
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /workspace
 COPY . .
 # The Gradle cache is a BuildKit cache mount: dependencies are not re-downloaded on every
@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/root/.gradle \
     ./gradlew bootJar --no-daemon
 
 # ---- Runtime: JRE only, unprivileged user ----------------------------------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 RUN addgroup -S spring && adduser -S spring -G spring
 USER spring
