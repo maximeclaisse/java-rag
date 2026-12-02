@@ -1,0 +1,6 @@
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated files: route tree (TanStack Router), API contract (openapi-typescript)
+src/**/*.gen.ts
