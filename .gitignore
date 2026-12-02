@@ -1,0 +1,28 @@
+# Shared by every technology. backend/ and frontend/ add what is specific to them.
+
+# OS / editors
+.DS_Store
+.idea/
+*.iml
+# VS Code: only shared settings are versioned
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Java / Gradle
+backend/**/build/
+backend/**/bin/
+backend/**/out/
+
+# Node / TanStack Start
+node_modules/
+frontend/.output/
+frontend/dist/
+frontend/.tanstack/
+frontend/.nitro/
+frontend/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example

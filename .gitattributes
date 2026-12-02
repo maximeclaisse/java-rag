@@ -1,0 +1,4 @@
+# Same line endings whatever the technology or the machine.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
