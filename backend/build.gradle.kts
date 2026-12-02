@@ -17,7 +17,7 @@ java {
 dependencyManagement {
 	imports {
 		// Spring AI 2.0.x is aligned with Spring Boot 4.1 (see ROADMAP.md).
-		mavenBom("org.springframework.ai:spring-ai-bom:2.0.3")
+		mavenBom("org.springframework.ai:spring-ai-bom:2.1.0")
 	}
 }
 
