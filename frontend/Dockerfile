@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build: install, type-check and build the static bundle -----------------
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 # pnpm version comes from the "packageManager" field of package.json.
 RUN corepack enable
