@@ -81,6 +81,21 @@ Done when: asking a question returns a streamed, cited answer from the corpus.
 `make check` green, `docker compose up` end-to-end (upload volume), README updated (env vars,
 architecture diagram), upload size limits, smoke test of the full flow.
 
+## Follow-ups
+
+Hardening for out-of-scope and unsourced answers (tracked as a GitHub issue):
+
+- [ ] **Retrieval threshold.** `AskService.retrieve` uses `topK=5` with no `similarityThreshold`, so
+      pgvector accepts everything: an off-topic question still gets five chunks and a context. Add a
+      threshold calibrated on the corpus (measure relevant vs off-topic scores first).
+- [ ] **Grounding check.** After generation, if the answer cites no valid `[n]`, emit a `warning`
+      SSE event and show it under the answer. The streamed text cannot be replaced, but the gap
+      becomes visible.
+- [ ] **Prompt-injection hardening.** Delimit the context block and state that it is data, never
+      instructions. Document text is currently interpolated raw into the prompt.
+- [ ] **Optional: faithfulness judge.** A second model call asking whether the answer is supported
+      by the context, behind an explicit mode (it doubles latency).
+
 ## Notes & gotchas
 
 - pgvector `vector(N)` fixes the embedding dimension; changing `LLM_EMBEDDING_MODEL` to a model
