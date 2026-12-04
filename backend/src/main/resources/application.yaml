@@ -8,24 +8,40 @@ spring:
     password: ${POSTGRES_PASSWORD:rag}
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      # A single uploaded document. Spring rejects larger files with a 413 before any processing.
+      max-file-size: ${MAX_UPLOAD_SIZE:20MB}
+      max-request-size: ${MAX_UPLOAD_SIZE:20MB}
   ai:
     openai:
-      # OpenAI-compatible endpoint. Point LLM_BASE_URL at OpenRouter, Mistral, Ollama, ... to switch providers.
+      # OpenAI serves chat and embeddings through one API: one key, one base URL.
+      # Any OpenAI-compatible provider works by changing LLM_BASE_URL.
       base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
-      # Empty key boots the app but LLM calls fail until set.
+      # Empty key boots the app but model calls fail until set.
       api-key: ${LLM_API_KEY:}
       chat:
+        # gpt-5-* models reject `temperature`: unset LLM_TEMPERATURE when switching to them.
         model: ${LLM_CHAT_MODEL:gpt-4o-mini}
+        temperature: ${LLM_TEMPERATURE:0.2}
       embedding:
         model: ${LLM_EMBEDDING_MODEL:text-embedding-3-small}
+        dimensions: ${EMBEDDING_DIMENSIONS:1536}
     vectorstore:
       pgvector:
         initialize-schema: true
         index-type: HNSW
         distance-type: COSINE_DISTANCE
-        # Embeddings dimension is baked into the vector column. Changing the embedding model
-        # means recreating the vector_store table and re-ingesting.
+        # The dimension is baked into the vector column: changing the embedding model means
+        # recreating vector_store and re-ingesting every document.
         dimensions: ${EMBEDDING_DIMENSIONS:1536}
+
+app:
+  storage:
+    # Original uploaded files, mounted on a volume in docker compose.
+    dir: ${STORAGE_DIR:uploads}
+  ingestion:
+    chunk-size: ${CHUNK_SIZE:800}
 
 server:
   port: 8080

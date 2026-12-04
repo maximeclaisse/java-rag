@@ -33,6 +33,7 @@ dependencies {
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
 	implementation("org.springframework.ai:spring-ai-starter-model-openai")
 	implementation("org.springframework.ai:spring-ai-starter-vector-store-pgvector")
+	implementation("org.springframework.ai:spring-ai-pdf-document-reader")
 
 	runtimeOnly("org.postgresql:postgresql")
 	// Spring Boot 4 modularizes auto-configurations: Flyway only activates with its own starter.

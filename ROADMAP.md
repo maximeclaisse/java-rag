@@ -1,6 +1,7 @@
 # POC Roadmap — Projects, Document Ingestion, RAG Q&A
 
-Status: agreed (2026-11-30). This document captures the scope and decisions for the POC.
+Status: agreed (2026-11-30). Phases 1-3 implemented. This document captures the scope and
+decisions for the POC.
 The target architecture is unchanged: React SPA -> Spring Boot backend -> PostgreSQL + pgvector.
 
 ## Scope
@@ -20,7 +21,7 @@ corpus. Single-user, local/POC only.
 
 | # | Decision | Choice |
 |---|----------|--------|
-| 1 | LLM / embeddings access | **OpenAI-compatible API**, configured entirely by env vars. One code path for OpenAI, OpenRouter, Mistral, Ollama. |
+| 1 | LLM / embeddings access | **OpenAI** (one key for chat and embeddings). Any OpenAI-compatible endpoint still works through `LLM_BASE_URL`. |
 | 2 | Framework | **Spring AI 2.0.x** (GA, aligned with Spring Boot 4.1) + `spring-ai-bom`. Not 2.1, which targets Boot 4.2. |
 | 3 | Vector store | `PgVectorStore` (spring-ai-starter-vector-store-pgvector), `initialize-schema=true`, HNSW, cosine distance |
 | 4 | Relational access | Spring Data JDBC-style repositories (plain, minimal magic) |
@@ -34,14 +35,16 @@ corpus. Single-user, local/POC only.
 ## Configuration (env vars)
 
 ```bash
-LLM_BASE_URL=https://api.openai.com/v1   # or openrouter.ai/api/v1, api.mistral.ai/v1, localhost:11434/v1
+# Z.ai (GLM) serves chat and embeddings through one OpenAI-compatible API (one key).
+LLM_BASE_URL=https://api.z.ai/api/paas/v4
 LLM_API_KEY=...
-LLM_CHAT_MODEL=gpt-4o-mini
-LLM_EMBEDDING_MODEL=text-embedding-3-small
-EMBEDDING_DIMENSIONS=1536
+LLM_CHAT_MODEL=glm-4.6
+LLM_EMBEDDING_MODEL=embedding-3
+EMBEDDING_DIMENSIONS=1024
 DB_URL=jdbc:postgresql://localhost:5433/rag
 POSTGRES_USER=rag
 POSTGRES_PASSWORD=rag
+STORAGE_DIR=uploads
 ```
 
 `application.yaml` exposes only placeholders with local defaults; no secrets in the repo.
@@ -89,3 +92,9 @@ architecture diagram), upload size limits, smoke test of the full flow.
   `spring-ai-starter-vector-store-pgvector`, `spring-ai-pdf-document-reader`, BOM via
   `spring-ai-bom`.
 - Ingestion failures must set the document to `FAILED` with the cause — never leave `PENDING` forever.
+- OpenRouter, DeepSeek and Z.ai (international) serve chat only (no `/v1/embeddings`), so they
+  would need a second provider for embeddings. OpenAI, Mistral and Gemini serve both.
+- Z.ai's `embedding-3` exists only on the Chinese platform (open.bigmodel.cn), and defaults to
+  2048 dimensions — above pgvector's 2000-dimension HNSW limit.
+- Ingestion is triggered by a `@TransactionalEventListener(AFTER_COMMIT)` + `@Async` pair: the worker
+  never starts before the document row is visible.

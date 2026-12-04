@@ -1,6 +1,7 @@
 package io.github.maximeclaisse.rag.project;
 
 import java.util.UUID;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,9 +23,11 @@ public class ProjectService {
             Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.ASC, "id"));
 
     private final ProjectRepository repository;
+    private final ApplicationEventPublisher events;
 
-    public ProjectService(ProjectRepository repository) {
+    public ProjectService(ProjectRepository repository, ApplicationEventPublisher events) {
         this.repository = repository;
+        this.events = events;
     }
 
     public Page<Project> list(int page, int size) {
@@ -46,6 +49,9 @@ public class ProjectService {
         if (!repository.existsById(id)) {
             throw new ProjectNotFoundException(id);
         }
+        // Published synchronously, inside this transaction: the document listener removes the
+        // project's files and vectors before the row (and its cascade) disappears.
+        events.publishEvent(new ProjectDeletedEvent(id));
         repository.deleteById(id);
     }
 
