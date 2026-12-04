@@ -35,3 +35,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# Uploaded documents (local dev); docker compose uses a named volume
+uploads/

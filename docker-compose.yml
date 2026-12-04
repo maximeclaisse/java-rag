@@ -28,11 +28,15 @@ services:
       POSTGRES_USER: rag
       POSTGRES_PASSWORD: rag
       # Override these in your shell or an .env file to use a real provider.
-      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      # Z.ai (GLM) serves both chat and embeddings through one OpenAI-compatible API.
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.z.ai/api/paas/v4}
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-gpt-4o-mini}
-      LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-text-embedding-3-small}
-      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
+      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-glm-4.6}
+      LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-embedding-3}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      STORAGE_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -55,3 +59,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

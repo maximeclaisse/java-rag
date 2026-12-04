@@ -1,6 +1,12 @@
 # Single entry point for the whole repository. Each technology keeps its own tools:
 # Gradle for backend/, pnpm for frontend/. Run `make` to list the targets.
 
+# Local secrets and overrides. `cp .env.example .env`, then fill LLM_API_KEY.
+# `-include` keeps the build working when the file is absent; `export` forwards the values to
+# `gradlew bootRun` (docker compose reads .env on its own).
+-include .env
+export
+
 COMPOSE := docker compose
 GRADLE := ./backend/gradlew -p backend
 PNPM := pnpm --dir frontend

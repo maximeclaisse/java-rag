@@ -13,7 +13,8 @@ RUN --mount=type=cache,target=/root/.gradle \
 # ---- Runtime: JRE only, unprivileged user ----------------------------------
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN addgroup -S spring && adduser -S spring -G spring \
+    && mkdir -p /data/uploads && chown -R spring:spring /data
 USER spring
 COPY --from=build --chown=spring:spring /workspace/build/libs/*.jar app.jar
 EXPOSE 8080
