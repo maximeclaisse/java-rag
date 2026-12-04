@@ -1,6 +1,6 @@
 # POC Roadmap — Projects, Document Ingestion, RAG Q&A
 
-Status: agreed (2026-11-30). Phases 1-3 implemented. This document captures the scope and
+Status: agreed (2026-11-30). Phases 1-4 implemented. This document captures the scope and
 decisions for the POC.
 The target architecture is unchanged: React SPA -> Spring Boot backend -> PostgreSQL + pgvector.
 
@@ -71,7 +71,7 @@ reader), `TokenTextSplitter` (~800 tokens, overlap), embed + store in `vector_st
 document, `GET` documents list shows status.
 Done when: an uploaded PDF reaches `READY` and its chunks are in pgvector.
 
-### Phase 4 — Q&A (SSE)
+### Phase 4 — Q&A (SSE) — done
 `POST /api/projects/{id}/ask` with `{question}`: similarity search filtered on `project_id`, prompt
 with retrieved chunks, stream tokens via SSE, terminal `sources` event (document name, page, score).
 Frontend: project page — question box, streamed answer, clickable sources.

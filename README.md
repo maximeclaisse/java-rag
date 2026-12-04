@@ -79,9 +79,16 @@ make check     # everything the CI runs
    `frontend/src/api/schema.gen.ts`.
 3. Commit both. CI fails if the committed client is out of date.
 
+## What it looks like
+
+A project page: the documents on the left with their ingestion status, the streamed answer and
+the passages it cites on the right.
+
+![Project page: documents list and grounded answer](docs/project-page.png)
+
 ## Roadmap
 
-- [ ] Ingestion: load documents, chunk, embed, store in PostgreSQL with pgvector
-- [ ] Retrieval and generation: `POST /api/ask`, streamed answer
-- [ ] Citations: every statement points to a stable source chunk
+- [x] Ingestion: upload documents, chunk, embed, store in PostgreSQL with pgvector
+- [x] Retrieval and generation: `POST /api/projects/{id}/ask`, streamed answer over SSE
+- [x] Citations: every answer lists the chunks it was grounded on, with file and page
 - [ ] Evaluation: a small labelled set, retrieval and faithfulness graded separately
