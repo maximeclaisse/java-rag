@@ -1,4 +1,4 @@
-package io.github.maximeclaisse.rag.ingestion;
+package io.github.maximeclaisse.rag.llm;
 
 import java.util.Locale;
 
@@ -6,11 +6,11 @@ import java.util.Locale;
  * Turns provider exceptions into messages a user can act on. The raw payload is kept for other
  * failures; the three usual configuration mistakes get an explicit instruction instead.
  */
-final class IngestionFailure {
+public final class ProviderFailure {
 
-    private IngestionFailure() {}
+    private ProviderFailure() {}
 
-    static String describe(Throwable throwable) {
+    public static String describe(Throwable throwable) {
         String chain = chainText(throwable);
         if (chain.contains("401") || chain.contains("unauthorized")) {
             return "The provider rejected the credentials (401). Set LLM_API_KEY "

@@ -1,14 +1,14 @@
-package io.github.maximeclaisse.rag.ingestion;
+package io.github.maximeclaisse.rag.llm;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class IngestionFailureTest {
+class ProviderFailureTest {
 
     @Test
     void explainsAMissingApiKey() {
-        assertThat(IngestionFailure.describe(
+        assertThat(ProviderFailure.describe(
                         new RuntimeException("401: {\"detail\":\"Missing or unsupported credentials\"}")))
                 .contains("LLM_API_KEY");
     }
@@ -16,7 +16,7 @@ class IngestionFailureTest {
     @Test
     void explainsABillingRefusal() {
         assertThat(
-                        IngestionFailure.describe(
+                        ProviderFailure.describe(
                                 new RuntimeException(
                                         "402: {\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\"}")))
                 .contains("billing")
@@ -25,13 +25,13 @@ class IngestionFailureTest {
 
     @Test
     void explainsRateLimiting() {
-        assertThat(IngestionFailure.describe(new RuntimeException("429: rate limit exceeded")))
+        assertThat(ProviderFailure.describe(new RuntimeException("429: rate limit exceeded")))
                 .contains("rate-limited");
     }
 
     @Test
     void keepsTheRootCauseForOtherFailures() {
         RuntimeException failure = new RuntimeException("wrapper", new IllegalStateException("disk full"));
-        assertThat(IngestionFailure.describe(failure)).isEqualTo("disk full");
+        assertThat(ProviderFailure.describe(failure)).isEqualTo("disk full");
     }
 }

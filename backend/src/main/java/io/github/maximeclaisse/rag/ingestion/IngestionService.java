@@ -4,6 +4,7 @@ import io.github.maximeclaisse.rag.document.Document;
 import io.github.maximeclaisse.rag.document.DocumentRepository;
 import io.github.maximeclaisse.rag.document.DocumentStage;
 import io.github.maximeclaisse.rag.document.FileStorage;
+import io.github.maximeclaisse.rag.llm.ProviderFailure;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -69,7 +70,7 @@ public class IngestionService {
             log.info("Ingested document {} ({} chunks)", documentId, chunks.size());
         } catch (RuntimeException e) {
             log.error("Ingestion failed for document {}", documentId, e);
-            document.markFailed(IngestionFailure.describe(e));
+            document.markFailed(ProviderFailure.describe(e));
         }
 
         documents.save(document);
