@@ -11,7 +11,7 @@ import { api } from '#/api/client'
 
 const PAGE_SIZE = 20
 
-export const Route = createFileRoute('/projects')({ component: ProjectsPage })
+export const Route = createFileRoute('/projects/')({ component: ProjectsPage })
 
 function ProjectsPage() {
   const queryClient = useQueryClient()
@@ -126,7 +126,12 @@ function ProjectsPage() {
             {items.map((project) => (
               <li key={project.id}>
                 <div>
-                  <strong>{project.name}</strong>
+                  <Link
+                    to="/projects/$projectId"
+                    params={{ projectId: project.id }}
+                  >
+                    <strong>{project.name}</strong>
+                  </Link>
                   <time dateTime={project.createdAt}>
                     {new Date(project.createdAt).toLocaleString()}
                   </time>

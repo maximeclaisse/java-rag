@@ -137,3 +137,139 @@ button:disabled {
   font-size: 0.9rem;
   color: #455a64;
 }
+
+.upload-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.upload-form input[type='file'] {
+  flex: 1;
+  font: inherit;
+}
+
+.hint {
+  color: #607d8b;
+  font-size: 0.85rem;
+}
+
+.document-list {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.document-list th,
+.document-list td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #e0e4e7;
+  vertical-align: top;
+}
+
+.document-list th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #607d8b;
+}
+
+.document-list time {
+  display: block;
+  font-size: 0.8rem;
+  color: #78909c;
+}
+
+.status[data-state='PENDING'] {
+  background: #fff4e5;
+  color: #8a5a00;
+}
+
+.status[data-state='READY'] {
+  background: #e6f6ec;
+  color: #137333;
+}
+
+.status[data-state='FAILED'] {
+  background: #fdecea;
+  color: #c5221f;
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #90a4ae;
+  white-space: nowrap;
+}
+
+.step + .step::before {
+  content: '';
+  width: 1.1rem;
+  height: 1px;
+  background: #cfd8dc;
+  margin: 0 0.35rem;
+}
+
+.step-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #cfd8dc;
+}
+
+.step[data-state='done'] {
+  color: #137333;
+}
+
+.step[data-state='done'] .step-dot {
+  background: #137333;
+}
+
+.step[data-state='active'] {
+  color: #0b6bcb;
+  font-weight: 600;
+}
+
+.step[data-state='active'] .step-dot {
+  background: #0b6bcb;
+  animation: step-pulse 1.2s ease-in-out infinite;
+}
+
+.step[data-state='failed'] {
+  color: #c5221f;
+  font-weight: 600;
+}
+
+.step[data-state='failed'] .step-dot {
+  background: #c5221f;
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
