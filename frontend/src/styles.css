@@ -30,3 +30,110 @@ main {
   background: #fdecea;
   color: #c5221f;
 }
+
+.breadcrumb {
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: #0b6bcb;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.projects-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.projects-form input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #90a4ae;
+}
+
+button.primary {
+  background: #0b6bcb;
+  border-color: #0b6bcb;
+  color: #fff;
+}
+
+button.primary:hover {
+  background: #0958a8;
+}
+
+button.danger {
+  color: #c5221f;
+  border-color: #f3c1bf;
+}
+
+button.danger:hover {
+  border-color: #c5221f;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.form-error {
+  color: #c5221f;
+}
+
+.empty {
+  color: #607d8b;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e4e7;
+  border-radius: 8px;
+}
+
+.project-list time {
+  display: block;
+  font-size: 0.85rem;
+  color: #607d8b;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #455a64;
+}

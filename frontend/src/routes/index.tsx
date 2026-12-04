@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { api } from '#/api/client'
 
@@ -41,6 +41,9 @@ function Home() {
         This comes from <code>GET /api/status</code> on the Spring Boot backend,
         called through the TypeScript client generated from its OpenAPI
         contract.
+      </p>
+      <p>
+        <Link to="/projects">Manage projects →</Link>
       </p>
     </main>
   )
