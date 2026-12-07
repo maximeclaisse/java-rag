@@ -2,8 +2,8 @@ name: java-rag
 
 services:
   db:
-    # PostgreSQL with pgvector. The backend does not use it yet: it is part of the stack for the
-    # ingestion and retrieval steps, so that `make up` already runs the target architecture.
+    # PostgreSQL with pgvector: projects and documents metadata (Flyway) plus the vector_store
+    # table managed by Spring AI.
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: rag
@@ -27,13 +27,17 @@ services:
       DB_URL: jdbc:postgresql://db:5432/rag
       POSTGRES_USER: rag
       POSTGRES_PASSWORD: rag
-      # Override these in your shell or an .env file to use a real provider.
-      # Z.ai (GLM) serves both chat and embeddings through one OpenAI-compatible API.
-      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.z.ai/api/paas/v4}
+      # Same defaults as .env.example: OpenAI serves chat and embeddings through one API.
+      # Any OpenAI-compatible provider works by overriding the URL, the models and the dimension
+      # together, since the dimension is baked into the vector_store column (see ROADMAP.md
+      # "Notes & gotchas"). Do not default to Z.ai: its embeddings exist only on the Chinese
+      # platform and default to 2048 dimensions, above pgvector's HNSW limit.
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-glm-4.6}
-      LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-embedding-3}
-      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-gpt-4o-mini}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
       STORAGE_DIR: /data/uploads
     volumes:
       - uploads:/data/uploads
